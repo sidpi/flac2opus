@@ -68,6 +68,7 @@ try {
     Copy-Item -LiteralPath $exe -Destination $stage
     Copy-Item -LiteralPath $opusenc -Destination $stage
     Copy-Item -LiteralPath (Join-Path $root "packaging\README.txt") -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $stage "LICENSE.txt")
     $license = Join-Path (Split-Path -Parent $opusenc) "LICENSE"
     if (Test-Path -LiteralPath $license) {
         Copy-Item -LiteralPath $license -Destination (Join-Path $stage "opusenc-LICENSE.txt")

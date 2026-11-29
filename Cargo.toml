@@ -3,6 +3,7 @@ name = "flac2opus"
 version = "0.1.0"
 edition = "2024"
 description = "Batch converts FLAC libraries to Opus with a native GPUI desktop UI"
+license = "MIT"
 
 [dependencies]
 # UI framework: re-exports GPUI, gpui-component and the Lucide icon assets.

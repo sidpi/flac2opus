@@ -9,6 +9,7 @@ Contents
   flac2opus.exe            the app
   opusenc.exe              the official Opus encoder (opus-tools 0.2), bundled
   opusenc-LICENSE.txt      opus-tools license (BSD-3-Clause)
+  LICENSE.txt              the app's MIT license
   README.txt               this file
 
 Requirements
@@ -53,6 +54,7 @@ clean slate).
 
 Licenses
 --------
-opus-tools / opusenc is BSD-3-Clause, (C) 2008-2018 Xiph.Org Foundation.
-Its license ships as opusenc-LICENSE.txt. The app itself and its Rust
-dependencies keep their own licenses; see the project repository.
+The app is MIT-licensed; see LICENSE.txt. opus-tools / opusenc is
+BSD-3-Clause, (C) 2008-2018 Xiph.Org Foundation; its license ships as
+opusenc-LICENSE.txt. Rust dependencies keep their own licenses; see the
+project repository.
