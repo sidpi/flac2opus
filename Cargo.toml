@@ -1,0 +1,31 @@
+[package]
+name = "flac2opus"
+version = "0.1.0"
+edition = "2024"
+description = "Batch converts FLAC libraries to Opus with a native GPUI desktop UI"
+
+[dependencies]
+# UI framework: re-exports GPUI, gpui-component and the Lucide icon assets.
+# Never add a separate `gpui` crate here, it would conflict with the re-export.
+gpui-kit = "0.11"
+anyhow = "1.0"
+directories = "6.0"
+flume = "0.11"
+lofty = "0.25"
+rfd = "0.18"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+walkdir = "2.5"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# Keeps the portable zip small and free of debug symbols.
+strip = "symbols"

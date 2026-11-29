@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Download opusenc
+        shell: pwsh
+        run: |
+          $url = "https://archive.mozilla.org/pub/opus/win64/opus-tools-0.2-win64.zip"
+          $zip = Join-Path $env:RUNNER_TEMP "opus-tools.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+          if ($hash -ne "84E643F1CC3FD26FC743EA7830392DE765507F72846E24719804D3D07F1AD96F") {
+            throw "opus-tools checksum mismatch: $hash"
+          }
+          $dir = Join-Path $env:RUNNER_TEMP "opus-tools"
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          "OPUSENC=$(Join-Path $dir 'opusenc.exe')" >> $env:GITHUB_ENV
+
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          ./scripts/package.ps1 -OpusEnc $env:OPUSENC -Version $version
+
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          gh release create $env:GITHUB_REF_NAME "dist/FLAC2Opus-$version-windows-x64.zip" --title "FLAC2Opus $version" --generate-notes

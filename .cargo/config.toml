@@ -1,0 +1,5 @@
+# Portable release builds: link the C runtime statically so the shipped
+# executable does not depend on the Visual C++ Redistributable being installed
+# on the target machine.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
